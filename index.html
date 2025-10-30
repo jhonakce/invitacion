@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación 50 Años</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .invitation-container {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            width: 100%;
+        }
+
+        .balloon {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(0.5px);
+            animation: float-balloon linear infinite;
+            z-index: 2;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, currentColor, transparent);
+        }
+
+        .balloon.gold {
+            background: radial-gradient(circle at 30% 30%, #f4e5c2, #d4af37 50%, #b8941f);
+            box-shadow: 
+                inset -20px -20px 40px rgba(0,0,0,0.3),
+                inset 20px 20px 40px rgba(255,255,255,0.3),
+                0 20px 40px rgba(212,175,55,0.4);
+            color: #d4af37;
+        }
+
+        .balloon.dark {
+            background: radial-gradient(circle at 30% 30%, #4a4a4a, #2a2a2a 50%, #1a1a1a);
+            box-shadow: 
+                inset -20px -20px 40px rgba(0,0,0,0.5),
+                inset 20px 20px 40px rgba(255,255,255,0.1),
+                0 20px 40px rgba(0,0,0,0.3);
+            color: #2a2a2a;
+        }
+
+        .balloon-1 { width: 120px; height: 140px; top: -20px; left: -40px; animation-duration: 6s; animation-delay: 0s; }
+        .balloon-2 { width: 100px; height: 120px; top: 150px; left: -30px; animation-duration: 7s; animation-delay: 1s; }
+        .balloon-3 { width: 110px; height: 130px; top: -30px; right: -35px; animation-duration: 6.5s; animation-delay: 0.5s; }
+        .balloon-4 { width: 95px; height: 115px; top: 140px; right: -25px; animation-duration: 7.5s; animation-delay: 1.5s; }
+        .balloon-5 { width: 105px; height: 125px; bottom: 100px; left: -35px; animation-duration: 6.8s; animation-delay: 0.8s; }
+        .balloon-6 { width: 115px; height: 135px; bottom: 80px; right: -40px; animation-duration: 7.2s; animation-delay: 1.2s; }
+
+        @keyframes float-balloon {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+
+        .invitation {
+            background: linear-gradient(145deg, #2a2a2a 0%, #1f1f1f 100%);
+            border-radius: 20px;
+            padding: 60px 50px;
+            box-shadow: 
+                0 50px 100px rgba(0,0,0,0.6),
+                0 0 0 2px #d4af37,
+                0 0 0 4px #2a2a2a,
+                inset 0 2px 0 rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .invitation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(212,175,55,0.02) 20px,
+                    rgba(212,175,55,0.02) 40px
+                );
+            pointer-events: none;
+        }
+
+        .frame-corner {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #d4af37;
+        }
+
+        .frame-corner.tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+        .frame-corner.tr { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+        .frame-corner.bl { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+        .frame-corner.br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .top-text {
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: #fff;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 300;
+        }
+
+        .celebrate-text {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .number-section {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .big-number {
+            font-size: 180px;
+            font-weight: bold;
+            color: #f4e5c2;
+            line-height: 0.9;
+            text-shadow: 
+                3px 3px 0 #d4af37,
+                6px 6px 20px rgba(212,175,55,0.5);
+            display: inline-block;
+            letter-spacing: -10px;
+            animation: glow-number 3s ease-in-out infinite;
+        }
+
+        @keyframes glow-number {
+            0%, 100% { text-shadow: 3px 3px 0 #d4af37, 6px 6px 20px rgba(212,175,55,0.5); }
+            50% { text-shadow: 3px 3px 0 #d4af37, 6px 6px 40px rgba(212,175,55,0.8); }
+        }
+
+        .th-super {
+            font-size: 50px;
+            vertical-align: super;
+            margin-left: -30px;
+            font-weight: normal;
+        }
+
+        .ribbon {
+            background: linear-gradient(145deg, #f4e5c2 0%, #d4af37 50%, #f4e5c2 100%);
+            padding: 18px 60px;
+            margin: 35px -50px;
+            box-shadow: 
+                0 8px 20px rgba(0,0,0,0.4),
+                inset 0 2px 0 rgba(255,255,255,0.4),
+                inset 0 -2px 0 rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .ribbon::before,
+        .ribbon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .ribbon::before {
+            left: 0;
+            border-width: 27px 0 27px 20px;
+            border-color: transparent transparent transparent #1f1f1f;
+        }
+
+        .ribbon::after {
+            right: 0;
+            border-width: 27px 20px 27px 0;
+            border-color: transparent #1f1f1f transparent transparent;
+        }
+
+        .ribbon-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2a2a2a;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+
+        .divider {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: #d4af37;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(212,175,55,0.8);
+        }
+
+        .honoring-section {
+            margin: 40px 0;
+        }
+
+        .honoring-label {
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .honoring-name {
+            font-size: 48px;
+            color: #fff;
+            font-family: 'Brush Script MT', cursive;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            margin: 35px 0;
+            border: 2px solid #d4af37;
+            background: #d4af37;
+        }
+
+        .detail-box {
+            background: #2a2a2a;
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: #fff;
+            font-weight: 300;
+        }
+
+        .address {
+            font-size: 14px;
+            color: #ccc;
+            margin: 25px 0;
+            letter-spacing: 1px;
+        }
+
+        .dotted-line {
+            border-top: 2px dotted #d4af37;
+            margin: 25px 0;
+            opacity: 0.5;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: 2px solid #d4af37;
+            background: linear-gradient(145deg, #d4af37 0%, #b8941f 100%);
+            color: #1f1f1f;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(212,175,55,0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212,175,55,0.5);
+            background: linear-gradient(145deg, #f4e5c2 0%, #d4af37 100%);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .contact {
+            font-size: 13px;
+            color: #d4af37;
+            margin-top: 25px;
+            letter-spacing: 1px;
+        }
+
+        .footer-text {
+            font-size: 15px;
+            color: #999;
+            margin-top: 35px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+            color: #1f1f1f;
+            border: 3px solid #f4e5c2;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 28px;
+            box-shadow: 
+                0 10px 30px rgba(212,175,55,0.5),
+                0 0 0 0 rgba(212,175,55,0.7);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: pulse-music 2s ease-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes pulse-music {
+            0% {
+                box-shadow: 
+                    0 10px 30px rgba(212,175,55,0.5),
+                    0 0 0 0 rgba(212,175,55,0.7);
+            }
+            50% {
+                box-shadow: 
+                    0 10px 30px rgba(212,175,55,0.5),
+                    0 0 0 25px rgba(212,175,55,0);
+            }
+            100% {
+                box-shadow: 
+                    0 10px 30px rgba(212,175,55,0.5),
+                    0 0 0 0 rgba(212,175,55,0);
+            }
+        }
+
+        .music-control:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        @media (max-width: 600px) {
+            .invitation { 
+                padding: 40px 25px; 
+                margin: 10px;
+            }
+            .big-number { 
+                font-size: 100px; 
+                letter-spacing: -5px;
+            }
+            .ribbon { 
+                margin: 25px -25px; 
+                padding: 12px 30px; 
+            }
+            .ribbon-text { 
+                font-size: 18px; 
+                letter-spacing: 2px;
+            }
+            .details-grid { 
+                grid-template-columns: 1fr;
+                gap: 1px;
+            }
+            .balloon { 
+                opacity: 0.7;
+                width: 60px !important;
+                height: 75px !important;
+            }
+            .balloon-1 { top: -10px; left: -20px; }
+            .balloon-2 { top: 80px; left: -15px; }
+            .balloon-3 { top: -15px; right: -20px; }
+            .balloon-4 { top: 80px; right: -15px; }
+            .balloon-5 { bottom: 50px; left: -20px; }
+            .balloon-6 { bottom: 40px; right: -20px; }
+            .honoring-name {
+                font-size: 36px;
+            }
+            .top-text {
+                font-size: 12px;
+            }
+            .celebrate-text {
+                font-size: 11px;
+            }
+            .address {
+                font-size: 13px;
+                padding: 0 10px;
+            }
+            .btn {
+                padding: 12px 25px;
+                font-size: 12px;
+                width: 100%;
+                justify-content: center;
+            }
+            .buttons-container {
+                flex-direction: column;
+            }
+            .music-control {
+                bottom: 20px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+                font-size: 22px;
+            }
+            .footer-text {
+                font-size: 14px;
+                padding: 0 10px;
+            }
+            .frame-corner {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .invitation {
+                padding: 50px 40px;
+            }
+            .big-number {
+                font-size: 140px;
+            }
+            .balloon {
+                opacity: 0.85;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="invitation-container">
+        <div class="balloon balloon-1 gold"></div>
+        <div class="balloon balloon-2 dark"></div>
+        <div class="balloon balloon-3 gold"></div>
+        <div class="balloon balloon-4 dark"></div>
+        <div class="balloon balloon-5 gold"></div>
+        <div class="balloon balloon-6 dark"></div>
+
+        <div class="invitation">
+            <div class="frame-corner tl"></div>
+            <div class="frame-corner tr"></div>
+            <div class="frame-corner bl"></div>
+            <div class="frame-corner br"></div>
+
+            <div class="content">
+                <div class="top-text">Estás Invitado</div>
+                <div class="celebrate-text">A Celebrar Con Nosotros Los</div>
+                
+                <div class="number-section">
+                    <span class="big-number">50</span>
+                </div>
+
+                <div class="ribbon">
+                    <div class="ribbon-text">Años</div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="honoring-section">
+                    <div class="honoring-label">Homenajeando a</div>
+                    <div class="honoring-name">Jerson Chávez</div>
+                </div>
+                
+                <p style="font-size: 16px; color: #d4af37; font-style: italic; margin-top: 20px; letter-spacing: 0.5px; line-height: 1.6;">
+                    "Medio siglo de recuerdos, risas y bendiciones.<br>
+                    Una vida llena de amor que queremos celebrar juntos"
+                </p>
+
+                <div class="details-grid">
+                    <div class="detail-box">
+                        <div class="detail-label">Fecha</div>
+                        <div class="detail-value">11 DIC<br>2025</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-label">Hora</div>
+                        <div class="detail-value">6:00 pm</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-label">Lugar</div>
+                        <div class="detail-value">Your Place</div>
+                    </div>
+                </div>
+
+                <div class="address">Calle Ejemplo 123, Lima, Perú</div>
+
+                <div class="dotted-line"></div>
+
+                <div class="buttons-container">
+                    <a href="https://maps.google.com/?q=Plaza+San+Martin,Lima,Peru" target="_blank" class="btn">
+                        📍 Ver Ubicación
+                    </a>
+                </div>
+
+                <div class="footer-text">
+                    ¡Tu presencia es el mejor regalo!<br>
+                    <strong style="color: #d4af37;">Los esperamos</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="music-control" id="musicBtn" title="Reproducir/Pausar música">🎵</button>
+
+    <audio id="backgroundMusic" loop>
+        <source src="musica-fondo.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Crear estrellas
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Sistema de música con archivo de audio
+        const audio = document.getElementById('backgroundMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        // Configurar volumen
+        audio.volume = 0.3;
+
+        musicBtn.addEventListener('click', function() {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.textContent = '⏸️';
+                    musicBtn.style.transform = 'scale(1.1)';
+                }).catch(err => {
+                    console.log('Error al reproducir:', err);
+                    alert('Haz clic de nuevo para iniciar la música');
+                });
+            } else {
+                audio.pause();
+                isPlaying = false;
+                musicBtn.textContent = '🎵';
+                musicBtn.style.transform = 'scale(1)';
+            }
+        });
+
+        // Reiniciar animación cuando la música termine
+        audio.addEventListener('ended', function() {
+            audio.currentTime = 0;
+            audio.play();
+        });
+    </script>
+</body>
+</html>
